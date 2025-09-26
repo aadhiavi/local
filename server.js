@@ -28,14 +28,6 @@ app.post('/form-data', async (req, res) => {
   }
 
   try {
-    const existing = await AshForm.findOne({ phone });
-
-    if (existing) {
-      return res.status(400).json({
-        message: "This phone number has already been used to submit the form."
-      });
-    }
-
     const newFormData = new AshForm({ name, phone, email, message });
     await newFormData.save();
 
@@ -57,3 +49,4 @@ app.get("/", (req, res) => {
 app.listen(port, () => {
   console.log(`🚀 Server is running on port ${port}`);
 });
+
